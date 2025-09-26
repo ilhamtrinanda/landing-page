@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page | Login & Register</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+    }
+
+    header {
+      background: #3F51B5;
+      color: white;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://source.unsplash.com/1600x900/?technology,business') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      padding: 10px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      background: #FF7043;
+      color: white;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 20px;
+      color: #3F51B5;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .modal-content button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: #3F51B5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .close {
+      float: right;
+      cursor: pointer;
+      font-size: 18px;
+      color: #999;
+    }
+
+    .switch {
+      margin-top: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #FF7043;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Website</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Features</a>
+      <a href="#">Contact</a>
+      <a id="openLogin">Login</a>
+      <a id="openRegister">Register</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to Our Landing Page</h2>
+    <p>Build your future with us today</p>
+    <button id="getStarted">Get Started</button>
+  </section>
+
+  <!-- Modal Login -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close" id="closeLogin">&times;</span>
+      <h3>Login</h3>
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button>Login</button>
+      <div class="switch" id="toRegister">Don't have an account? Register</div>
+    </div>
+  </div>
+
+  <!-- Modal Register -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <span class="close" id="closeRegister">&times;</span>
+      <h3>Register</h3>
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button>Register</button>
+      <div class="switch" id="toLogin">Already have an account? Login</div>
+    </div>
+  </div>
+
+  <script>
+    const loginModal = document.getElementById("loginModal");
+    const registerModal = document.getElementById("registerModal");
+
+    document.getElementById("openLogin").onclick = () => loginModal.style.display = "flex";
+    document.getElementById("openRegister").onclick = () => registerModal.style.display = "flex";
+
+    document.getElementById("closeLogin").onclick = () => loginModal.style.display = "none";
+    document.getElementById("closeRegister").onclick = () => registerModal.style.display = "none";
+
+    document.getElementById("toRegister").onclick = () => {
+      loginModal.style.display = "none";
+      registerModal.style.display = "flex";
+    };
+
+    document.getElementById("toLogin").onclick = () => {
+      registerModal.style.display = "none";
+      loginModal.style.display = "flex";
+    };
+
+    window.onclick = (event) => {
+      if (event.target === loginModal) loginModal.style.display = "none";
+      if (event.target === registerModal) registerModal.style.display = "none";
+    };
+  </script>
+
+</body>
+</html>
